@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Loan;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 /**
@@ -61,7 +62,9 @@ class DatabaseSeeder extends Seeder
             ['A Moreninha', 'Joaquim Manuel de Macedo', 'Romance', 1844, 27.50, 3],
         ];
 
-        // Capas de demonstração (ilustrações originais) em storage/app/public/covers
+        // Capas de demonstração (ilustrações originais) versionadas em public/covers
+        // e copiadas para storage na semeadura (storage é ignorado pelo Git)
+        $this->copyDemoCovers();
         $covers = [
             'Dom Casmurro' => 'dom-casmurro', 'Memórias Póstumas de Brás Cubas' => 'memorias-postumas',
             'O Alienista' => 'o-alienista', 'Iracema' => 'iracema', 'O Cortiço' => 'o-cortico',
@@ -80,6 +83,20 @@ class DatabaseSeeder extends Seeder
                 'price' => $price,
                 'copies' => $copies,
             ]);
+        }
+    }
+
+
+    private function copyDemoCovers(): void
+    {
+        $source = public_path('covers');
+        $target = storage_path('app/public/covers');
+        if (!File::isDirectory($source)) {
+            return;
+        }
+        File::ensureDirectoryExists($target);
+        foreach (File::files($source) as $file) {
+            File::copy($file->getPathname(), $target.'/'.$file->getFilename());
         }
     }
 
