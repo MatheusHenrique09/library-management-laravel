@@ -1,4 +1,4 @@
-# 📚 Library Management (Laravel)
+# Library Management
 
 [![Tests](https://github.com/MatheusHenrique09/library-management-laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/MatheusHenrique09/library-management-laravel/actions/workflows/tests.yml)
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
@@ -11,7 +11,7 @@ Sistema web de **gerenciamento de acervo de biblioteca**: cadastro, consulta, ed
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - **Painel inicial:** banner de boas-vindas e cards com total de livros, disponíveis, indisponíveis e gêneros
 - **CRUD completo de livros:** título, autor, ISBN, gênero, ano de publicação, preço, número de exemplares e capa
@@ -40,13 +40,13 @@ Sistema web de **gerenciamento de acervo de biblioteca**: cadastro, consulta, ed
 
 ---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 PHP 8.2+, Laravel 12 (Eloquent, Form Requests, Policies, Storage), SQLite, Blade, Bootstrap 5.3 e Bootstrap Icons (via CDN), PHPUnit e GitHub Actions.
 
 ---
 
-## 🚀 Como executar
+## Como executar
 
 Pré-requisitos: PHP 8.2+ com a extensão SQLite, Composer e Git.
 
@@ -82,7 +82,7 @@ Cobrem painel de contadores, filtro por gênero, upload de capa (válido e invá
 
 ---
 
-## 📂 Estrutura principal
+## Estrutura principal
 
 ```
 app/
@@ -98,7 +98,7 @@ tests/{Unit,Feature}/
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Multa por atraso e renovação de empréstimos
 - [ ] Autores e gêneros como entidades próprias
@@ -107,7 +107,7 @@ tests/{Unit,Feature}/
 
 ---
 
-## 📄 Licença
+## Licença
 
 Distribuído sob a [MIT License](LICENSE).
 
