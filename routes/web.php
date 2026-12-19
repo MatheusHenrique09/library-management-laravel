@@ -1,20 +1,30 @@
 <?php
 
-use App\Http\Controllers\BibliotecaController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\LoanController;
 use Illuminate\Support\Facades\Route;
 
-// Redireciona a raiz (/) direto para /biblioteca
-Route::redirect('/', '/biblioteca');
+Route::get('/', fn () => redirect()->route('books.index'));
 
-Route::prefix('biblioteca')->group(function(){
-    Route::get('/', [BibliotecaController::class, 'index'])->name('bibliotecas-index');
-    Route::get('/create', [BibliotecaController::class, 'create'])->name('bibliotecas-create');
-    Route::post('/', [BibliotecaController::class, 'store'])->name('bibliotecas-store');
-    Route::get('/{id}/edit', [BibliotecaController::class, 'edit'])->where('id','[0-9]+')->name('bibliotecas-edit');
-    Route::put('/{id}', [BibliotecaController::class, 'update'])->where('id', '[0-9]+')->name('bibliotecas-update');
-    Route::delete('/{id}', [BibliotecaController::class, 'destroy'])->where('id', '[0-9]+')->name('bibliotecas-destroy');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
 });
 
-Route::fallback(function(){
-    return response('Erro 404 - Página não encontrada', 404);
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::view('/configuracoes', 'pages.settings')->name('settings');
+    Route::view('/sobre', 'pages.about')->name('about');
+
+    Route::resource('customers', CustomerController::class);
+    Route::get('loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::get('loans/create', [LoanController::class, 'create'])->name('loans.create');
+    Route::post('loans', [LoanController::class, 'store'])->name('loans.store');
+    Route::patch('loans/{loan}/return', [LoanController::class, 'return'])->name('loans.return');
+
+    // CRUD de livros (sem a rota "show", que não tem tela)
+    Route::resource('books', BookController::class)->except('show');
 });
